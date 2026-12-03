@@ -12,11 +12,43 @@ Permissions & Serialization: Enforces role checks in ArticleRolePermission, is_e
 
 MariaDB Setup (Windows PowerShell)
 Ensure the MariaDB service is running and newsfeed_db (utf8mb4 / utf8mb4_unicode_ci) exists with privileges granted to newsfeed_user on localhost and 127.0.0.1.
-In your project PowerShell session (C:\Users\Faraaz\Documents\Workspace\Capstone with .venv active), set the database environment variables before running Django commands:
+In your project PowerShell session (.\ with .venv active), set the database environment variables before running Django commands:
+
+## Local Setup (Virtual Environment)
+
+1. Create and activate a virtual environment:
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+   *(On macOS/Linux: `source .venv/bin/activate`)*
+
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Configure environment variables (e.g., database host, name, user, and `<your-db-password>`), apply migrations, and run the development server:
+   ```bash
+   python manage.py migrate
+   python manage.py runserver
+   ```
+
+## Running with Docker
+
+1. Build the Docker image:
+   ```bash
+   docker build -t capstone-app .
+   ```
+
+2. Run the container (pass environment variables as needed for your database/app config):
+   ```bash
+   docker run --rm -p 8000:8000 --env-file .env capstone-app
+   ```
 
 $env:DB_NAME = "newsfeed_db"
 $env:DB_USER = "newsfeed_user"
-$env:DB_PASSWORD = '<your-db-password>'
+$env:DB_PASSWORD = <your-db-password>
 $env:DB_HOST = "127.0.0.1"
 $env:DB_PORT = "3306"
 
