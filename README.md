@@ -2,6 +2,22 @@ News Feed Capstone (news_feed)
 
 A Django and Django REST Framework (DRF) application backed by MariaDB (newsfeed_db) supporting role-based workflows across Reader, Journalist, and Editor users alongside Publisher organizations, curated newsletters, token/session authentication, and REST/webhook endpoints.
 
+Table of Contents
+
+Architecture & Domain Overview
+
+Prerequisites
+
+Local Setup (Virtual Environment)
+
+Database & Environment Configuration
+
+Database Migrations & Running the Server
+
+Running with Docker
+
+Web & API Endpoints (news_feed)
+
 Architecture & Domain Overview
 
 Custom User Model (news_feed.User): Extends AbstractUser with Role choices (reader, editor, journalist), publisher_subs, and journalist_subs. Automatically clears subscriptions when a user is not a reader and syncs users to matching Group records (Reader, Editor, Journalist).
@@ -14,70 +30,152 @@ Newsletter Model (news_feed.Newsletter): Groups curated Article entries under ti
 
 Permissions & Serialization: Enforces role checks in ArticleRolePermission, is_editor_user, and is_journalist_user, and restricts approved changes in ArticleSerializer to editors.
 
+Prerequisites
+
+Python: 3.12+ (tested on Python 3.14)
+
+Database: MariaDB Server running locally (or accessible over TCP)
+
+Container Runtime (optional): Docker Desktop or Docker Engine
+
 Local Setup (Virtual Environment)
-Create and activate a virtual environment:
+
+Follow each step below in order, running one command at a time.
+
+1. Create a Virtual Environment
 
 Windows PowerShell:
 
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-
-macOS / Linux:h
-python3 -m venv .venv
-source .venv/bin/activate
-
-
-2. **Install dependencies:**
-```bash
-pip install -r requirements.txt
-
-Configure MariaDB and environment variables:
-Ensure the MariaDB service is running and newsfeed_db (utf8mb4 / utf8mb4_unicode_ci) exists with privileges granted to newsfeed_user on localhost and 127.0.0.1. Set your database environment variables before running Django commands (replace <your-db-password> with your actual password):
-
-Windows PowerShell:l
-$env:DB_NAME = "newsfeed_db"
-$env:DB_USER = "newsfeed_user"
-$env:DB_PASSWORD = ""
-$env:DB_HOST = "127.0.0.1"
-$env:DB_PORT = "3306"
-
 
 macOS / Linux:
+
+python3 -m venv .venv
+
+2. Activate the Virtual Environment
+
+Windows PowerShell:l
+
+..venv\Scripts\Activate.ps1
+
+**macOS / Linux:**
+
 ```bash
+
+source .venv/bin/activate
+
+3. Install Project Dependencies
+
+pip install -r requirements.txt
+
+Database & Environment Configuration
+
+Ensure the MariaDB service is running and that the newsfeed_db database (utf8mb4 / utf8mb4_unicode_ci) exists with privileges granted to newsfeed_user on localhost and 127.0.0.1.
+
+Set the required database environment variables in your active terminal session before running Django commands (replace <your-db-password> with your actual database password).
+
+Windows PowerShell Environment Variables
+
+Set the database name:l
+
+$env:DB_NAME = "newsfeed_db"
+
+
+Set the database user:
+
+```powershell
+$env:DB_USER = "newsfeed_user"
+
+Set the database password:
+
+$env:DB_PASSWORD = "<your-db-password>"
+
+Set the database host:
+
+$env:DB_HOST = "127.0.0.1"
+
+Set the database port:
+
+$env:DB_PORT = "3306"
+
+macOS / Linux Environment Variables
+
+Set the database name:
+
 export DB_NAME="newsfeed_db"
+
+Set the database user:
+
 export DB_USER="newsfeed_user"
+
+Set the database password:
+
 export DB_PASSWORD="<your-db-password>"
+
+Set the database host:
+
 export DB_HOST="127.0.0.1"
+
+Set the database port:
+
 export DB_PORT="3306"
 
-Run migrations, checks, tests, and the development server:
+Database Migrations & Running the Server
 
+Run each Django command individually in your activated virtual environment.
+
+1. Create Database Migrations
 python manage.py makemigrations
-python manage.py migrate
-python manage.py check
-python manage.py test
-python manage.py runserver
-Running with Docker
-Build the Docker image:
 
+2. Apply Database Migrations
+python manage.py migrate
+
+3. Run Django System Checks
+python manage.py check
+
+4. Run the Test Suite
+python manage.py test
+
+5. Start the Development Server
+python manage.py runserver
+
+Once started, open http://127.0.0.1:8000/ in your browser.
+Running with Docker
+
+1. Build the Docker Image
 docker build -t capstone-app .
 
-Run the container:
-Pass your database and Django environment variables (or a local .env file excluded from version control):
+2. Run the Docker Container
+Ensure you have a local .env file (excluded from version control) containing your DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, and DB_PORT values, then start the container:
 
 docker run --rm -p 8000:8000 --env-file .env capstone-app
+
 Web & API Endpoints (news_feed)
+
 Web Views
-/register/ (register_reader) — Register a reader account and log in.
-/ (article_list) — View approved articles (or all articles for editors/managers).
-/articles/new/ (article_create) — Create a new article (add_article permission).
-/articles/review/ (article_review_list) — Review pending and all articles (editors only).
-/articles/<int:pk>/approve/ (article_approve) — Approve an article (POST, editors only).
-/newsletters/ (newsletter_list) — List newsletters (view_newsletter permission).
-/newsletters/new/ (newsletter_create) — Create a newsletter (add_newsletter permission).
+
+GET /register/ (register_reader) — Register a reader account and log in.
+
+GET / (article_list) — View approved articles (or all articles for editors/managers).
+
+GET, POST /articles/new/ (article_create) — Create a new article (add_article permission).
+
+GET /articles/review/ (article_review_list) — Review pending and all articles (editors only).
+
+POST /articles/<int:pk>/approve/ (article_approve) — Approve an article (editors only).
+
+GET /newsletters/ (newsletter_list) — List newsletters (view_newsletter permission).
+
+GET, POST /newsletters/new/ (newsletter_create) — Create a newsletter (add_newsletter permission).
+
 REST & Webhook APIs
+
 POST /api/token/ (TokenLoginView) — Authenticate with username and password to retrieve a DRF auth token.
+
 GET, POST /api/articles/ (ArticleListCreateAPIView) — List approved articles or create an article (journalists only on POST).
+
 GET /api/articles/subscribed/ (SubscribedArticlesAPIView) — List approved articles from publisher_subs and journalist_subs for the authenticated user.
+
 GET, PUT, DELETE /api/articles/<int:pk>/ (ArticleDetailAPIView) — Retrieve, update, or delete an article subject to ArticleRolePermission.
+
 POST /api/approved/ (approved_article_api) — JSON webhook receiver for approved article payloads.
