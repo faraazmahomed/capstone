@@ -1,0 +1,158 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>capstone package &mdash; Capstone News Feed 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Capstone News Feed
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">news_feed</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Capstone News Feed</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">capstone package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/capstone.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capstone-package">
+<h1>capstone package<a class="headerlink" href="#capstone-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-capstone.asgi">
+<span id="capstone-asgi-module"></span><h2>capstone.asgi module<a class="headerlink" href="#module-capstone.asgi" title="Link to this heading"></a></h2>
+<p>ASGI configuration for the Capstone project.</p>
+<p>Exposes the ASGI callable as a module-level variable named
+<code class="docutils literal notranslate"><span class="pre">application</span></code> for asynchronous web servers.</p>
+<p>See <a class="reference external" href="https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/">https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/</a>
+for deployment details.</p>
+</section>
+<section id="module-capstone.manage">
+<span id="capstone-manage-module"></span><h2>capstone.manage module<a class="headerlink" href="#module-capstone.manage" title="Link to this heading"></a></h2>
+<p>Command-line utility for administrative tasks in Capstone.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="capstone.manage.main">
+<span class="sig-prename descclassname"><span class="pre">capstone.manage.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/capstone/manage.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#capstone.manage.main" title="Link to this definition"></a></dt>
+<dd><p>Execute Django administrative commands from the CLI.</p>
+<p>Sets the default Django settings module and passes command-line
+arguments to Django’s management runner.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ImportError</strong> – If Django is not installed or cannot be
+imported on <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-capstone.settings">
+<span id="capstone-settings-module"></span><h2>capstone.settings module<a class="headerlink" href="#module-capstone.settings" title="Link to this heading"></a></h2>
+<p>Django settings for the Capstone news feed project.</p>
+<p>Configures environment-driven security keys, debug flags, allowed
+hosts, installed applications, middleware, template engines, MySQL
+database settings, custom user authentication, Django REST Framework
+defaults, and email parameters.</p>
+</section>
+<section id="module-capstone.urls">
+<span id="capstone-urls-module"></span><h2>capstone.urls module<a class="headerlink" href="#module-capstone.urls" title="Link to this heading"></a></h2>
+<p>Root URL configuration for the Capstone project.</p>
+<p>Maps the Django admin interface and delegates application routes to
+<code class="docutils literal notranslate"><span class="pre">news_feed.urls</span></code>.</p>
+</section>
+<section id="module-capstone.wsgi">
+<span id="capstone-wsgi-module"></span><h2>capstone.wsgi module<a class="headerlink" href="#module-capstone.wsgi" title="Link to this heading"></a></h2>
+<p>WSGI configuration for the Capstone project.</p>
+<p>Exposes the WSGI callable as a module-level variable named
+<code class="docutils literal notranslate"><span class="pre">application</span></code> for WSGI-compatible web servers.</p>
+<p>See <a class="reference external" href="https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/">https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/</a>
+for deployment details.</p>
+</section>
+<section id="module-capstone">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-capstone" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Faraaz Mahomed.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
