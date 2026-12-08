@@ -18,7 +18,9 @@
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" /> 
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="news_feed package" href="news_feed.html" />
+    <link rel="prev" title="capstone and news_feed modules" href="modules.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -41,8 +43,20 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="modules.html">news_feed</a></li>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">capstone and news_feed modules</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">capstone package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-capstone.asgi">capstone.asgi module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-capstone.settings">capstone.settings module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-capstone.urls">capstone.urls module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-capstone.wsgi">capstone.wsgi module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-capstone">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="news_feed.html">news_feed package</a></li>
+</ul>
+</li>
 </ul>
 
         </div>
@@ -59,6 +73,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">capstone and news_feed modules</a></li>
       <li class="breadcrumb-item active">capstone package</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/capstone.rst.txt" rel="nofollow"> View page source</a>
@@ -76,51 +91,27 @@
 </section>
 <section id="module-capstone.asgi">
 <span id="capstone-asgi-module"></span><h2>capstone.asgi module<a class="headerlink" href="#module-capstone.asgi" title="Link to this heading"></a></h2>
-<p>ASGI configuration for the Capstone project.</p>
-<p>Exposes the ASGI callable as a module-level variable named
-<code class="docutils literal notranslate"><span class="pre">application</span></code> for asynchronous web servers.</p>
-<p>See <a class="reference external" href="https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/">https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/</a>
-for deployment details.</p>
-</section>
-<section id="module-capstone.manage">
-<span id="capstone-manage-module"></span><h2>capstone.manage module<a class="headerlink" href="#module-capstone.manage" title="Link to this heading"></a></h2>
-<p>Command-line utility for administrative tasks in Capstone.</p>
-<dl class="py function">
-<dt class="sig sig-object py" id="capstone.manage.main">
-<span class="sig-prename descclassname"><span class="pre">capstone.manage.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/capstone/manage.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#capstone.manage.main" title="Link to this definition"></a></dt>
-<dd><p>Execute Django administrative commands from the CLI.</p>
-<p>Sets the default Django settings module and passes command-line
-arguments to Django’s management runner.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ImportError</strong> – If Django is not installed or cannot be
-imported on <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code>.</p>
-</dd>
-</dl>
-</dd></dl>
-
+<p>ASGI config for capstone project.</p>
+<p>It exposes the ASGI callable as a module-level variable
+named <code class="docutils literal notranslate"><span class="pre">application</span></code>.</p>
+<p>For more information on this file, see
+<a class="reference external" href="https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/">https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/</a></p>
 </section>
 <section id="module-capstone.settings">
 <span id="capstone-settings-module"></span><h2>capstone.settings module<a class="headerlink" href="#module-capstone.settings" title="Link to this heading"></a></h2>
-<p>Django settings for the Capstone news feed project.</p>
-<p>Configures environment-driven security keys, debug flags, allowed
-hosts, installed applications, middleware, template engines, MySQL
-database settings, custom user authentication, Django REST Framework
-defaults, and email parameters.</p>
+<p>Django settings for capstone project.</p>
 </section>
 <section id="module-capstone.urls">
 <span id="capstone-urls-module"></span><h2>capstone.urls module<a class="headerlink" href="#module-capstone.urls" title="Link to this heading"></a></h2>
 <p>Root URL configuration for the Capstone project.</p>
-<p>Maps the Django admin interface and delegates application routes to
-<code class="docutils literal notranslate"><span class="pre">news_feed.urls</span></code>.</p>
 </section>
 <section id="module-capstone.wsgi">
 <span id="capstone-wsgi-module"></span><h2>capstone.wsgi module<a class="headerlink" href="#module-capstone.wsgi" title="Link to this heading"></a></h2>
-<p>WSGI configuration for the Capstone project.</p>
-<p>Exposes the WSGI callable as a module-level variable named
-<code class="docutils literal notranslate"><span class="pre">application</span></code> for WSGI-compatible web servers.</p>
-<p>See <a class="reference external" href="https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/">https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/</a>
-for deployment details.</p>
+<p>WSGI config for capstone project.</p>
+<p>It exposes the WSGI callable as a module-level variable
+named <code class="docutils literal notranslate"><span class="pre">application</span></code>.</p>
+<p>For more information on this file, see
+<a class="reference external" href="https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/">https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/</a></p>
 </section>
 <section id="module-capstone">
 <span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-capstone" title="Link to this heading"></a></h2>
@@ -130,7 +121,10 @@ for deployment details.</p>
 
            </div>
           </div>
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="modules.html" class="btn btn-neutral float-left" title="capstone and news_feed modules" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="news_feed.html" class="btn btn-neutral float-right" title="news_feed package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 

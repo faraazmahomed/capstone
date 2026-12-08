@@ -18,8 +18,7 @@
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" />
-    <link rel="prev" title="news_feed package" href="news_feed.html" /> 
+    <link rel="search" title="Search" href="search.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -42,30 +41,8 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
-<li class="toctree-l1 current"><a class="reference internal" href="modules.html">news_feed</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="news_feed.html">news_feed package</a><ul class="current">
-<li class="toctree-l3 current"><a class="reference internal" href="news_feed.html#subpackages">Subpackages</a><ul class="current">
-<li class="toctree-l4 current"><a class="current reference internal" href="#">news_feed.migrations package</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="news_feed.html#submodules">Submodules</a></li>
-<li class="toctree-l3"><a class="reference internal" href="news_feed.html#module-news_feed.admin">news_feed.admin module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="news_feed.html#module-news_feed.api_views">news_feed.api_views module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="news_feed.html#module-news_feed.apps">news_feed.apps module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="news_feed.html#module-news_feed.forms">news_feed.forms module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="news_feed.html#module-news_feed.models">news_feed.models module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="news_feed.html#module-news_feed.permissions">news_feed.permissions module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="news_feed.html#module-news_feed.serializers">news_feed.serializers module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="news_feed.html#module-news_feed.signals">news_feed.signals module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="news_feed.html#module-news_feed.tests">news_feed.tests module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="news_feed.html#module-news_feed.urls">news_feed.urls module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="news_feed.html#module-news_feed.views">news_feed.views module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="news_feed.html#module-news_feed">Module contents</a></li>
-</ul>
-</li>
-</ul>
-</li>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">capstone</a></li>
 </ul>
 
         </div>
@@ -82,8 +59,6 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="modules.html">news_feed</a></li>
-          <li class="breadcrumb-item"><a href="news_feed.html">news_feed package</a></li>
       <li class="breadcrumb-item active">news_feed.migrations package</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/news_feed.migrations.rst.txt" rel="nofollow"> View page source</a>
@@ -110,13 +85,13 @@ tables along with their relationships and custom permissions.</p>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Migration</span></code></p>
 <p>Initial migration creating core <code class="docutils literal notranslate"><span class="pre">news_feed</span></code> models.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="news_feed.migrations.0001_initial.Migration.dependencies">
-<span class="sig-name descname"><span class="pre">dependencies</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[('auth',</span> <span class="pre">'0012_alter_user_first_name_max_length')]</span></span><a class="headerlink" href="#news_feed.migrations.0001_initial.Migration.dependencies" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="news_feed.migrations.0001_initial.Migration.initial">
+<span class="sig-name descname"><span class="pre">initial</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#news_feed.migrations.0001_initial.Migration.initial" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="news_feed.migrations.0001_initial.Migration.initial">
-<span class="sig-name descname"><span class="pre">initial</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#news_feed.migrations.0001_initial.Migration.initial" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="news_feed.migrations.0001_initial.Migration.dependencies">
+<span class="sig-name descname"><span class="pre">dependencies</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[('auth',</span> <span class="pre">'0012_alter_user_first_name_max_length')]</span></span><a class="headerlink" href="#news_feed.migrations.0001_initial.Migration.dependencies" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -135,9 +110,7 @@ tables along with their relationships and custom permissions.</p>
 
            </div>
           </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="news_feed.html" class="btn btn-neutral float-left" title="news_feed package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-    </div>
+          <footer>
 
   <hr/>
 

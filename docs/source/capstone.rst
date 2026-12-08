@@ -12,14 +12,6 @@ capstone.asgi module
    :show-inheritance:
    :undoc-members:
 
-capstone.manage module
-----------------------
-
-.. automodule:: capstone.manage
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
 capstone.settings module
 ------------------------
 

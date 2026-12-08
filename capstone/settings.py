@@ -2,23 +2,35 @@
 
 import os
 from pathlib import Path
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.environ.get(
-    "DJANGO_SECRET_KEY",
-    (
+DEBUG = os.environ.get("DJANGO_DEBUG", "False").strip().lower() in {
+    "1",
+    "true",
+    "yes",
+}
+
+_secret_key = os.environ.get("DJANGO_SECRET_KEY", "").strip()
+if _secret_key:
+    SECRET_KEY = _secret_key
+elif DEBUG:
+    SECRET_KEY = (
         "django-insecure-zx-=zqcly-v37^9y-"
         "*z#g*04&*=pm9$zch=3720d#l4#y@0nj%"
-    ),
-)
+    )
+else:
+    raise ImproperlyConfigured(
+        "DJANGO_SECRET_KEY must be set when DJANGO_DEBUG is False."
+    )
 
-DEBUG = os.environ.get("DJANGO_DEBUG", "True") == "True"
-
+_default_hosts = "127.0.0.1,localhost,[::1]" if DEBUG else ""
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get(
-        "ALLOWED_HOSTS", "127.0.0.1,localhost,[::1]"
+        "DJANGO_ALLOWED_HOSTS",
+        os.environ.get("ALLOWED_HOSTS", _default_hosts),
     ).split(",")
     if host.strip()
 ]
@@ -87,7 +99,9 @@ DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
 if DB_PASSWORD:
     DATABASES = {
         "default": {
-            "ENGINE": "django.db.backends.mysql",
+            "ENGINE": os.environ.get(
+                "DB_ENGINE", "django.db.backends.mysql"
+            ),
             "NAME": os.environ.get(
                 "DB_NAME", "newsfeed_db"
             ),
@@ -109,13 +123,17 @@ if DB_PASSWORD:
             },
         }
     }
-else:
+elif DEBUG:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
             "NAME": BASE_DIR / "db.sqlite3",
         }
     }
+else:
+    raise ImproperlyConfigured(
+        "DB_PASSWORD must be set when DJANGO_DEBUG is False."
+    )
 
 AUTH_PASSWORD_VALIDATORS = [
     {

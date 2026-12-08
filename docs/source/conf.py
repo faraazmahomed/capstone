@@ -13,7 +13,14 @@ import django
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(BASE_DIR))
+
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "capstone.settings")
+os.environ.setdefault("DJANGO_DEBUG", "True")
+os.environ.setdefault(
+    "DJANGO_SECRET_KEY",
+    "sphinx-build-temp-secret-key-not-for-production",
+)
+
 django.setup()
 
 project = "Capstone News Feed"
@@ -29,6 +36,8 @@ extensions = [
     "sphinx.ext.viewcode",
     "sphinx.ext.mathjax",
 ]
+
+autodoc_member_order = "bysource"
 
 templates_path = ["_templates"]
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
